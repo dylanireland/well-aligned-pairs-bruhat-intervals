@@ -1,0 +1,905 @@
+% Counting well-aligned pairs of permutations and translation classes of Bruhat intervals. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting well-aligned pairs of permutations and translation classes of Bruhat intervals}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\WA}{\mathrm{WA}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Well-aligned pairs and translation classes]{Counting well-aligned pairs of permutations and translation classes of Bruhat intervals}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05A15 (Primary); 05A05, 05C30, 06A07, 14N15 (Secondary)}
+\keywords{well-aligned pair, Bruhat order, Bruhat interval, dominant permutation, perfect matching, crossing graph,
+Burgers equation, circular planar electrical network}
+
+\begin{document}
+
+\begin{abstract}
+Spink and Tewari introduced well-aligned pairs of permutations, for which they compute structure constants of
+Schubert polynomials, and stated two conjectures about their number. We prove both. The first says that the
+exponential generating function $W$ of the numbers of well-aligned pairs satisfies $W'=W^2/(2-W)$. Our proof
+inserts the letters of a permutation one after the other and follows the lengths of its increasing runs. This leads
+to the inviscid Burgers equation. The second says that the Bruhat intervals $[v,w]$ in $S_n$ whose lower end $v$
+avoids the pattern $132$ fall into as many classes under translation as there are circular planar electrical
+networks with $n$ boundary vertices. We represent the intervals by perfect matchings of $2n$ points on a line and
+show that two intervals are equivalent if and only if the crossing graphs of their matchings, with the chords
+numbered by their right ends, are equal. Every class contains exactly one matching of a canonical form. This leads
+to an explicit bijection between the classes and the networks, under which the length of an interval is the number
+of edges of a critical network.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Well-aligned pairs}
+
+We write a permutation $w\in S_n$ as the word $w(1)w(2)\cdots w(n)$. For $n\ge1$ let $\delta(w)\in S_{n-1}$ be the
+permutation whose word arises from the word of $w$ when the letter $1$ is deleted and all other letters are lowered
+by $1$. Spink and Tewari \cite[Definition 2.1]{ST} call a pair $(v,w)\in S_n\times S_n$ \emph{aligned} if the
+positions $i=v^{-1}(1)$ and $j=w^{-1}(1)$ of the letter $1$ satisfy
+\begin{equation}\label{eq:aligned}
+  i\le j\qquad\text{and}\qquad v(i)<v(i+1)<\dots<v(j).
+\end{equation}
+The pair is \emph{well-aligned} if it is aligned and $(\delta(v),\delta(w))$ is well-aligned. The only pair in
+$S_0\times S_0$ is well-aligned by convention. Let $\WA_n$ be the set of the well-aligned pairs in $S_n\times S_n$.
+
+These pairs come from Schubert calculus. For every well-aligned pair $(v,w)$ Spink and Tewari found combinatorial rules
+for the coefficients $c^w_{u,v}$ of the class of the Richardson variety $X_v^w$ in the basis of the Schubert classes.
+This covers the Richardson varieties that are irreducible components of Springer fibers, which Karp and Precup \cite{KP}
+had determined.
+
+\begin{conjecture}[Spink and Tewari {\cite[Conjecture 6.1]{ST}}]\label{conj:W}
+The exponential generating function
+\[
+  W(x)=\sum_{n\ge0}|\WA_n|\,\frac{x^n}{n!}=1+x+3\,\frac{x^2}{2!}+17\,\frac{x^3}{3!}+147\,\frac{x^4}{4!}
+  +1729\,\frac{x^5}{5!}+25827\,\frac{x^6}{6!}+\cdots
+\]
+satisfies the equation $W'=W^2/(2-W)$.
+\end{conjecture}
+
+They noted that the numbers $|\WA_n|$ agree for $n\le7$ with the sequence A234289 of the OEIS \cite{OEIS}.
+
+\subsection{Translation classes}
+
+Let $\le$ be the Bruhat order on $S_n$ and $[v,w]=\{x\in S_n:v\le x\le w\}$. Two intervals $[v,w]$ and $[v',w']$ in
+$S_n$ are called \emph{translation-equivalent} if the left multiplication $x\mapsto v'v^{-1}x$ is an isomorphism of
+posets from $[v,w]$ to $[v',w']$, see \cite[Section 1.2]{ST}. Then $X_{v'}^{w'}$ is a translate of $X_v^w$
+\cite[Proposition 5.2]{ST}, and $c^{w'}_{u,v'}=c^w_{u,v}$ for all $u$ \cite[Fact 1.7]{ST}.
+
+A permutation $v$ is called \emph{dominant} if it avoids the pattern $132$, that is, if there are no $i<j<k$ with
+$v(i)<v(k)<v(j)$. If $v$ is dominant, then $(v,w)$ is well-aligned if and only if $v\le w$ \cite[Lemma 2.5]{ST}. For
+every well-aligned pair $(v,w)$ the interval $[v,w]$ is translation-equivalent to an interval whose lower end is
+dominant \cite[Proposition 2.12]{ST}. So the intervals $[v,w]$ with $v$ dominant and $v\le w$ represent the intervals of
+all well-aligned pairs. There are $(2n-1)!!=1\cdot3\cdot5\cdots(2n-1)$ of them in $S_n$ \cite[Remark 2.6]{ST}, but some
+of them are translation-equivalent to each other.
+
+\begin{conjecture}[Spink and Tewari {\cite[Conjecture 6.2]{ST}}]\label{conj:classes}
+The number of classes of translation-equivalent intervals $[v,w]$ in $S_n$ with $v$ dominant and $v\le w$ is the term
+$a_n$ of the sequence A111088 of the OEIS, which counts circular planar electrical networks.
+\end{conjecture}
+
+In \cite{OEIS} the sequence is defined by a recurrence. It says that $a_1=1$ and
+\begin{equation}\label{eq:rec}
+  a_n=2(n-1)\,a_{n-1}+\sum_{j=2}^{n-2}(j-1)\,a_j\,a_{n-j}\qquad(n\ge2).
+\end{equation}
+The first terms are $1,2,8,52,464,5184,68928$. Alman, Lian and Tran \cite[Theorem 4.1.6]{ALT} proved that $a_n$ is the
+number of equivalence classes of circular planar electrical networks with $n$ boundary vertices, see
+Section~\ref{sec:networks} for the definition. A network is called critical if no network in its class has fewer edges.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:W}
+Conjecture~\ref{conj:W} is true.
+\end{theorem}
+
+\begin{theorem}\label{thm:classes}
+Conjecture~\ref{conj:classes} is true. More precisely, there is an explicit bijection from the set of classes of
+translation-equivalent intervals $[v,w]$ in $S_n$ with $v$ dominant and $v\le w$ to the set of equivalence classes of
+circular planar electrical networks with $n$ boundary vertices. If it maps the class of $[v,w]$ to the class of a
+critical network, then this network has $\ell(w)-\ell(v)$ edges.
+\end{theorem}
+
+Here $\ell(w)$ is the length of $w$, the number of pairs $i<j$ with $w(i)>w(j)$. The number $\ell(w)-\ell(v)$ is the
+dimension of $X_v^w$, and it is the same for all intervals of a class. For $n=4$ there are $1,6,14,16,10,4,1$ classes with
+$\ell(w)-\ell(v)=0,1,\dots,6$. These are the numbers for networks in the table in \cite[Section 4.3]{ALT}.
+
+\subsection{Ideas of the proofs}
+
+\emph{Part 1} (Section~\ref{sec:part1}) proves Theorem~\ref{thm:W}. For a given $v$ the number of $w$ with $(v,w)\in\WA_n$ is
+a product of lengths of increasing factors. When we build $v$ by inserting the letters $n,n-1,\dots,1$, every new letter
+either begins a new run at the end of the word or cuts a run into two. This leads to a system of differential equations, whose
+generating function solves the inviscid Burgers equation.
+
+\emph{Part 2} (Sections~\ref{sec:matchings} to~\ref{sec:count}) proves Theorem~\ref{thm:classes} and does not use Part 1. The
+intervals $[v,w]$ with $v$ dominant correspond to the perfect matchings of $2n$ points on a line. We number the chords of a
+matching by their right ends. The graph of the crossing pairs of chords can be read off from the set $w^{-1}[v,w]$, so it is
+the same for all intervals of a class. On the other hand, the class does not change if we shift the left end of a chord over a
+closed part of the matching (Proposition~\ref{prop:move}). Such moves lead to a canonical matching, which can be reconstructed
+from its crossing graph (Proposition~\ref{prop:rebuild}). So every class contains exactly one canonical matching. The canonical
+matchings and the matchings of electrical networks are built recursively from the same pieces, the matchings with a connected
+crossing graph.
+
+\section{Part 1: the number of well-aligned pairs}\label{sec:part1}
+
+\subsection{A product formula}
+
+Let $v\in S_n$. For $1\le a\le n$ let $v_{\ge a}$ be the word of the letters $a,a+1,\dots,n$ in the order in which they
+occur in $v$. If we lower its letters by $a-1$, we get the word of $\delta^{a-1}(v)$. Let $r_a(v)$ be the largest number $r$
+such that the letter $a$ and the $r-1$ letters that follow it in $v_{\ge a}$ form an increasing sequence.
+
+\begin{lemma}\label{lem:product}
+For every $v\in S_n$ there are exactly $r_1(v)\,r_2(v)\cdots r_n(v)$ permutations $w$ with $(v,w)\in\WA_n$.
+\end{lemma}
+
+\begin{proof}
+Let $i_a$ and $j_a$ be the positions of the letter $a$ in $v_{\ge a}$ and in $w_{\ge a}$. By \eqref{eq:aligned} the pair
+$(\delta^{a-1}(v),\delta^{a-1}(w))$ is aligned if and only if $i_a\le j_a\le i_a+r_a(v)-1$. So $(v,w)$ is well-aligned if
+and only if this holds for $a=1,\dots,n$. If we build $w$ by inserting the letters $n,n-1,\dots,1$ in this order, then $j_a$ is
+the position at which $a$ is inserted into a word with $n-a$ letters. So every sequence $(j_1,\dots,j_n)$ with
+$1\le j_a\le n-a+1$ belongs to exactly one $w$. Since $i_a+r_a(v)-1$ is at most the length $n-a+1$ of $v_{\ge a}$, there are
+exactly $r_a(v)$ possible values of $j_a$, for every $a$.
+\end{proof}
+
+Table~\ref{tab:three} shows the case $n=3$, where $|\WA_3|=6+2+4+2+2+1=17$. For $v=213$, for example, the words $v_{\ge a}$ are
+$213$, $23$ and $3$, and the four permutations $w$ are $213$, $231$, $312$ and $321$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$v$ & $123$ & $132$ & $213$ & $231$ & $312$ & $321$\\
+\midrule
+$r_1(v)$, $r_2(v)$, $r_3(v)$ & $3,2,1$ & $2,1,1$ & $2,2,1$ & $1,2,1$ & $2,1,1$ & $1,1,1$\\
+number of $w$ & $6$ & $2$ & $4$ & $2$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The $17$ well-aligned pairs $(v,w)$ for $n=3$.}
+\label{tab:three}
+\end{table}
+
+\subsection{Inserting the letters}
+
+The \emph{runs} of a word with distinct letters are its maximal increasing factors of consecutive letters. We build
+$v\in S_n$ by inserting the letters $n,n-1,\dots,1$ in this order, so that the word is $v_{\ge a}$ after the insertion of $a$. The
+new letter $a$ is smaller than all letters that are already there. So it is the first letter of a run, and there are two kinds of
+steps.
+\begin{enumerate}
+\item[(i)] The letter $a$ is put at the end of the word. Then it forms a new run of length $1$, and $r_a(v)=1$.
+\item[(ii)] The letter $a$ is put directly in front of another letter. Let $c$ be the length of the run that contains this
+other letter, and let $b$ be the number of letters of this run that are to the right of $a$, so $1\le b\le c$. Then $a$ and these
+$b$ letters form a run, and $r_a(v)=b+1$. The other $c-b$ letters of the old run, if there are any, remain a run.
+\end{enumerate}
+All other runs stay the same. We give a step the weight $r_a(v)$, and a sequence of steps the product of the weights of its steps.
+By Lemma~\ref{lem:product}, $|\WA_n|$ is the sum of the weights of all sequences of $n$ steps that begin with the empty word.
+
+For $c\ge1$ let $f_c(x)$ be the exponential generating function in which the coefficient of $x^m/m!$ is the sum of the weights of all
+sequences of $m$ steps (ii) that begin with a single run of length $c$. Let $f_0=1$. A step (ii) acts on one run only, and its weight
+depends only on $b$. So a sequence of steps (ii) that begins with $k$ runs of the lengths $c_1,\dots,c_k$ consists of $k$ sequences,
+one for each run, which can be interleaved in all possible ways. The exponential generating function for these sequences is the product
+$f_{c_1}f_{c_2}\cdots f_{c_k}$.
+
+\begin{lemma}\label{lem:system}
+We have
+\begin{gather}
+  f_c'=\sum_{b=1}^c(b+1)\,f_{c-b}\,f_{b+1},\qquad f_c(0)=1\qquad(c\ge1),\label{eq:system}\\
+  W'=f_1\,W,\qquad W(0)=1.\label{eq:Wf}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+If we leave out the first step of every sequence, an exponential generating function turns into its derivative. If we begin
+with one run of length $c$, the first step (ii) has the weight $b+1$ for some $b$ with $1\le b\le c$, and it leaves runs of the
+lengths $c-b$ and $b+1$. This gives \eqref{eq:system}. If we begin with the empty word, the first step is of the kind (i). It has
+the weight $1$ and creates a run of length $1$. The later steps form two sequences that are interleaved. The first one consists of the steps
+(ii) that act on this run or on runs that have arisen from it, and it is counted by $f_1$. The second one consists of all other
+steps. By itself it is a sequence of steps (i) and (ii) that begins with the empty word, so it is counted by $W$. This gives
+\eqref{eq:Wf}.
+\end{proof}
+
+\subsection{The Burgers equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:W}]
+All series in this proof are formal power series with rational coefficients. Let $F(z,x)=\sum_{c\ge0}f_c(x)\,z^c$. Since
+$F_z=f_1+\sum_{b\ge1}(b+1)f_{b+1}z^b$, the equations \eqref{eq:system} for all $c\ge1$, together with $f_0=1$, say that
+\[
+  F_x=F\,(F_z-f_1),\qquad F(z,0)=\frac1{1-z},\qquad F(0,x)=1 .
+\]
+Let $G=WF$. With \eqref{eq:Wf} we get
+\[
+  G_x=f_1WF+WF(F_z-f_1)=WF\,F_z=\frac{G\,G_z}W .
+\]
+Now let $t(x)=\int_0^xdu/W(u)$. This series begins with $x$, so every power series in $x$ can be written as a power series in $t$, and
+conversely. Since $t'=1/W$, we have $G_t=W\,G_x$ in the variables $z$ and $t$, that is,
+\begin{equation}\label{eq:burgers}
+  G_t=G\,G_z,\qquad G|_{t=0}=\frac1{1-z} .
+\end{equation}
+This is the inviscid Burgers equation. It determines the coefficients of the powers of $t$ in $G$ one after the other. So
+it has only one solution among the power series in $t$ whose coefficients are power series in $z$. We claim that this solution is
+the series $H$ that is defined by
+\begin{equation}\label{eq:H}
+  (1-z)H=1+tH^2 .
+\end{equation}
+This equation, too, determines the coefficients of the powers of $t$ one after the other, and $H=1/(1-z)$ for $t=0$. Let
+$U=1-z-2tH$. If we differentiate \eqref{eq:H} with respect to $t$ and with respect to $z$, we get $U\,H_t=H^2$ and $U\,H_z=H$. Hence
+$U\,(H_t-HH_z)=0$. Since $U\ne0$, this gives $H_t=HH_z$, and therefore $H=G$.
+
+For $z=0$ we have $F=1$ and $G=W$. So \eqref{eq:H} becomes
+\begin{equation}\label{eq:catalan}
+  W=1+tW^2,\qquad\text{that is,}\qquad t=\frac{W-1}{W^2} .
+\end{equation}
+We differentiate the last equation with respect to $x$ and get $1/W=t'=(2-W)\,W'/W^3$. This is the equation $W'=W^2/(2-W)$.
+\end{proof}
+
+\begin{remark}\label{rem:closed}
+By \eqref{eq:catalan}, $W$ is the generating function $\sum_k\frac1{k+1}\binom{2k}k\,t^k$ of the Catalan numbers, evaluated at
+$t=t(x)$. P. D. Hanna defined the sequence A234289 in \cite{OEIS} by the equation $W=1+W^2\int dx/W$, which is \eqref{eq:catalan}. So
+$|\WA_n|$ is the term of this sequence with index $n$ for all $n$, and the formulas that are recorded there hold for $|\WA_n|$. For
+example, integration of $W'(2-W)/W^2=1$ gives $2/W+\log W=2-x$.
+\end{remark}
+
+\section{Part 2: intervals and matchings}\label{sec:matchings}
+
+\subsection{Bruhat order}\label{sec:bruhat}
+
+For $w\in S_n$ and $0\le p,q\le n$ let $N_w(p,q)$ be the number of all $c\le q$ with $w(c)>n-p$. For $c<d$ let $t_{cd}$ be the
+transposition of $c$ and $d$. The word of $w\,t_{cd}$ arises from the word of $w$ when the letters at the positions $c$ and $d$ are
+exchanged. We use two standard facts \cite[Section 2.1]{BB}.
+\begin{enumerate}
+\item[(B1)] For $x,y\in S_n$ we have $x\le y$ if and only if $N_x(p,q)\le N_y(p,q)$ for all $p$ and $q$.
+\item[(B2)] If $c<d$ and $w(c)>w(d)$, then $w\,t_{cd}<w$. If $c<d$ and $w(c)<w(d)$, then $w\,t_{cd}>w$.
+\end{enumerate}
+
+\subsection{Diagrams and matchings}
+
+We draw an $n\times n$ square of cells $(r,c)$, with the rows $r=1,\dots,n$ from top to bottom and the columns $c=1,\dots,n$ from
+left to right. The \emph{points} of $w\in S_n$ are the cells $(w(c),c)$. The \emph{Rothe diagram} $\cR(w)$ is the set of all cells
+$(r,c)$ with $r<w(c)$ and $c<w^{-1}(r)$. With $d=w^{-1}(r)$ this means that $c<d$ and $w(c)>w(d)$. So $\cR(w)$ has $\ell(w)$ cells,
+and none of them is a point of $w$. It is well known that $v$ is dominant if and only if $\cR(v)$ is a partition shape, that
+is, if $\cR(v)$ contains with a cell $(r,c)$ all cells $(r',c')$ with $r'\le r$ and $c'\le c$, see \cite[Section 1.3]{ST}.
+
+Let $v$ be dominant and $\lambda=\cR(v)$. We walk along the boundary of $\lambda$ from the lower left corner of the square to
+its upper right corner, see Figure~\ref{fig:path}. The walk goes up along the rows $n,n-1,\dots,1$, in this order, and to the
+right along the columns $1,2,\dots,n$, in this order. We regard its $2n$ steps as $2n$ points on a line, from left to right, and
+call the step along row $r$ the \emph{opener} of row $r$ and the step along column $c$ the \emph{closer} of column $c$. A cell
+$(r,c)$ lies in $\lambda$ if and only if the walk passes column $c$ before it passes row $r$. So
+\begin{equation}\label{eq:cell}
+  (r,c)\in\lambda\quad\text{if and only if the closer of column $c$ is left of the opener of row $r$.}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \fill[black!15] (0,3) rectangle (2,4);
+  \draw[black!45] (0,0) grid (4,4);
+  \draw[very thick] (0,0)--(0,3)--(2,3)--(2,4)--(4,4);
+  \fill (0.5,0.5) circle (2.6pt);
+  \fill (1.5,2.5) circle (2.6pt);
+  \fill (2.5,1.5) circle (2.6pt);
+  \fill (3.5,3.5) circle (2.6pt);
+  \node[left] at (0,0.5) {\small $1$};
+  \node[left] at (0,1.5) {\small $2$};
+  \node[left] at (0,2.5) {\small $3$};
+  \node[above] at (0.5,3) {\small $4$};
+  \node[above] at (1.5,3) {\small $5$};
+  \node[right] at (2,3.5) {\small $6$};
+  \node[above] at (2.5,4) {\small $7$};
+  \node[above] at (3.5,4) {\small $8$};
+\end{tikzpicture}
+\hspace{1.6cm}
+\begin{tikzpicture}[scale=0.8]
+  \draw (1,0) arc (180:0:1.5);
+  \draw (3,0) arc (180:0:1);
+  \draw (2,0) arc (180:0:2.5);
+  \draw (6,0) arc (180:0:1);
+  \draw[black!45] (0.5,0)--(8.5,0);
+  \foreach \pt/\lab in {1/r4, 2/r3, 3/r2, 4/c1, 5/c2, 6/r1, 7/c3, 8/c4} {
+    \fill (\pt,0) circle (2.2pt);
+    \node[below] at (\pt,-0.05) {\small $\pt$};
+    \node[below] at (\pt,-0.65) {\scriptsize \lab};
+  }
+\end{tikzpicture}
+\caption{The dominant permutation $v=2314$ with $\cR(v)=\{(1,1),(1,2)\}$, the points of $w=4231$, and the matching
+$M(v,w)$. Here r4 is the opener of row $4$, c1 is the closer of column $1$, and so on.}
+\label{fig:path}
+\end{figure}
+
+A \emph{matching} of $2n$ points on a line is a partition of the points into $n$ pairs, which we call \emph{chords}. The left
+end of a chord is its opener, the right end is its closer. The \emph{shape} of the matching is the sequence of its openers and
+closers. Two chords \emph{cross} if exactly one end of the first one lies between the ends of the second one. Then also exactly
+one end of the second one lies between the ends of the first one.
+
+Let $v$ be dominant, $\lambda=\cR(v)$ and $w\in S_n$. For every $c$ we join the closer of column $c$ to the opener of row
+$w(c)$. By \eqref{eq:cell} every closer is to the right of its opener if and only if no point of $w$ lies in $\lambda$. In this
+case we get a matching, which we denote by $M(v,w)$. Its shape is given by $\lambda$. This dictionary between permutations and
+matchings is known. The following lemma is contained in \cite[Theorem 2.3]{JVK} and its proof, by Josuat-Verg\`es and Kim, and Hersh
+and Kenyon \cite[Theorem 3.8]{HK} use the dictionary to find Bruhat intervals in a partial order on electrical networks. We need parts
+of the proof later.
+
+\begin{lemma}\label{lem:matchings}
+Let $v\in S_n$ be dominant, $\lambda=\cR(v)$ and $w\in S_n$. Then $v\le w$ if and only if no point of $w$ lies in $\lambda$. The
+matching $M(v,v)$ is the only matching of its shape that has no crossings. The map $(v,w)\mapsto M(v,w)$ is a bijection from the
+set of all pairs $(v,w)$ in $S_n\times S_n$ with $v$ dominant and $v\le w$ to the set of all matchings of $2n$ points.
+\end{lemma}
+
+\begin{proof}
+There is exactly one matching without crossings for every shape: from left to right, every closer has to be joined to the last
+opener on its left that has not been joined yet. Moreover, let the chords of two columns $c<d$ in $M(v,w)$ cross. Then both openers
+are to the left of both closers, and the opener of row $w(c)$ is to the left of the opener of row $w(d)$. Since the openers belong to
+the rows $n,n-1,\dots,1$ from left to right, this means $w(c)>w(d)$.
+
+The matching $M(v,v)$ is defined, since no point of $v$ lies in $\cR(v)$. Suppose that the chords of two of its columns $c<d$ cross. Then
+$v(c)>v(d)$, so $(v(d),c)\in\cR(v)=\lambda$. But the opener of row
+$v(d)$ is to the left of the closer of column $c$. This contradicts \eqref{eq:cell}. So $M(v,v)$ has no crossings.
+
+Let $v\le w$ and $(r,c)\in\lambda$. All cells in the rows $1,\dots,r$ and the columns $1,\dots,c$ belong to $\lambda=\cR(v)$, so
+none of them is a point of $v$. This means $N_v(n-r,c)=c$. By (B1) we get $N_w(n-r,c)=c$. Hence $w(c)>r$, and $(r,c)$ is not a
+point of $w$.
+
+Conversely, suppose that no point of $w$ lies in $\lambda$. We show $v\le w$ by induction on $\ell(w)$. If $M(v,w)$ has no crossings,
+then it is $M(v,v)$, and $w=v$. Otherwise let the chords of the columns $c<d$ cross. Then $w(c)>w(d)$, and $w'=w\,t_{cd}$ satisfies
+$w'<w$ by (B2). In $w'$ the two closers have exchanged their openers. Since both openers are to the left of both closers, no point of
+$w'$ lies in $\lambda$, and the induction hypothesis gives $v\le w'<w$.
+
+Thus for a given $v$ the permutations $w\ge v$ correspond to the matchings of the shape given by $\lambda$. This shape determines the
+matching $M(v,v)$, which is the only one of this shape without crossings, and hence $v$. So the map $(v,w)\mapsto M(v,w)$ is injective.
+There are $(2n-1)!!$ pairs $(v,w)$ by \cite[Remark 2.6]{ST}, and there are as many matchings.
+\end{proof}
+
+\subsection{The crossing graph}\label{sec:graph}
+
+We number the chords of a matching from $1$ to $n$ by their closers, from left to right. So the chord $c$ of $M(v,w)$ is the chord
+of column $c$. We write $c$ also for the closer of the chord $c$, and $o_c$ for its opener. For points $a,b$ on the line, $a\prec b$
+means that $a$ is to the left of $b$. For two chords $c<d$ there are three possibilities:
+\begin{align*}
+  o_c\prec o_d\prec c\prec d&\qquad\text{($c$ and $d$ cross)},\\
+  o_d\prec o_c\prec c\prec d&\qquad\text{($c$ is nested in $d$)},\\
+  o_c\prec c\prec o_d\prec d&\qquad\text{($c$ and $d$ are disjoint)}.
+\end{align*}
+For $M(v,w)$ we have $o_c\prec o_d$ if and only if $w(c)>w(d)$.
+
+The \emph{crossing graph} $X(M)$ of a matching $M$ with $n$ chords has the vertices $1,\dots,n$, and $c$ and $d$ are joined by an
+edge if the chords $c$ and $d$ cross. This is a labeled graph: we call two crossing graphs equal only if they have the same vertices
+and the same edges. For the matching in Figure~\ref{fig:path} the edges are $12$, $13$ and $34$, the chord $2$ is nested in $3$, and
+the pairs $1,4$ and $2,4$ are disjoint.
+
+\begin{lemma}\label{lem:crossing}
+Let $v$ be dominant, $v\le w$ and $M=M(v,w)$.
+\begin{enumerate}
+\item[(a)] For $c<d$, the chords $c$ and $d$ cross if and only if $w\,t_{cd}\in[v,w]$.
+\item[(b)] The number of edges of $X(M)$ is $\ell(w)-\ell(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $c$ and $d$ cross, then $v\le w\,t_{cd}<w$, as we saw in the proof of Lemma~\ref{lem:matchings}. If $c$ is nested in $d$,
+then $w(c)<w(d)$, and $w\,t_{cd}>w$ by (B2). If $c$ and $d$ are disjoint, then the closer of column $c$ is to the left of the
+opener of row $w(d)$. So $(w(d),c)$ is a cell of $\cR(v)$ by \eqref{eq:cell}. It is a point of $w\,t_{cd}$, and hence
+$v\not\le w\,t_{cd}$ by Lemma~\ref{lem:matchings}.
+
+(b) The number $\ell(w)$ counts the pairs $c<d$ with $o_c\prec o_d$, that is, the crossing pairs and the disjoint pairs. By
+\eqref{eq:cell} we can assign to every disjoint pair $c<d$ the cell $(w(d),c)$ of $\cR(v)$. Different pairs have different cells.
+Conversely, let $(r,c)\in\cR(v)$ and $d=w^{-1}(r)$. Then $c\prec o_d\prec d$, so $c<d$, and $c$ and $d$ are disjoint.
+Therefore the number of disjoint pairs is $|\cR(v)|=\ell(v)$.
+\end{proof}
+
+\begin{proposition}\label{prop:invariant}
+Let $v$ and $v'$ be dominant. If the intervals $[v,w]$ and $[v',w']$ are translation-equivalent, then
+$X(M(v,w))=X(M(v',w'))$.
+\end{proposition}
+
+\begin{proof}
+Let $z=v'v^{-1}$. The isomorphism $x\mapsto zx$ maps the greatest element of $[v,w]$ to the greatest element of $[v',w']$, so
+$zw=w'$. Hence $w'^{-1}[v',w']=w^{-1}z^{-1}\,z[v,w]=w^{-1}[v,w]$. By Lemma~\ref{lem:crossing}(a) the pair $c,d$ is an edge of
+$X(M(v,w))$ if and only if $t_{cd}\in w^{-1}[v,w]$, and the same is true for $v'$ and $w'$.
+\end{proof}
+
+We call two matchings of $2n$ points \emph{equivalent} if the intervals that belong to them by Lemma~\ref{lem:matchings} are
+translation-equivalent. So equivalent matchings have the same crossing graph. The converse is Corollary~\ref{cor:complete}.
+
+\section{A move and canonical matchings}\label{sec:canonical}
+
+\subsection{The move}
+
+A \emph{segment} of a matching is a nonempty set of consecutive points. A segment is \emph{stable} if every chord with one end in
+the segment has both ends in it. Then the segment contains as many openers as closers.
+
+\begin{proposition}\label{prop:move}
+Let $I$ be a stable segment of a matching $M$, and suppose that the point $o$ directly after $I$ is an opener. Let $M'$ be the
+matching that we get from $M$ if we move $o$ to the place directly in front of $I$ and keep all chords. Then $M$ and $M'$ are
+equivalent.
+\end{proposition}
+
+So if $M$ has the points $P\,I\,o\,Q$, where $P$ and $Q$ stand for the points before $I$ and after $o$, then $M'$ has the points
+$P\,o\,I\,Q$. For example, if $M$ has the chords $13$, $24$ and $56$, where $13$ is the chord with the ends $1$ and $3$, and if $I$
+consists of the first four points, then $M'$ has the chords $24$, $35$ and $16$. Here $M$ belongs to the interval $[231,321]$ and $M'$
+to $[123,213]$, and the left multiplication by $312$ maps $231$ to $123$ and $321$ to $213$.
+
+For the proof we describe the Bruhat order in terms of matchings. For a matching $x$ and $p,q\ge0$ let $N_x(p,q)$ be the number of
+chords of $x$ whose opener is one of the first $p$ openers and whose closer is one of the first $q$ closers. For $x=M(v,w)$ this is
+the number $N_w(p,q)$ from Section~\ref{sec:bruhat}, because the first $p$ openers are those of the rows $n,n-1,\dots,n-p+1$. For
+matchings $x$ and $y$ of the same shape we write $x\le y$ if $N_x(p,q)\le N_y(p,q)$ for all $p$ and $q$. By (B1),
+$M(v,w_1)\le M(v,w_2)$ is the same as $w_1\le w_2$ in the Bruhat order. So if $M=M(v,w)$, and if $M_0=M(v,v)$ is the matching without
+crossings that has the shape of $M$, then the elements of $[v,w]$ correspond to the matchings $x$ of the shape of $M$ with
+$M_0\le x\le M$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:move}]
+First let $M$ be any matching with a stable segment $I$. Let $n$ be the number of chords of $M$, let $m$ be the number of chords in $I$,
+and let $j$ openers and $h$ closers lie to the left of $I$. Let $\cS(M,I)$ be the set of all matchings $x$ that have the same shape as $M$
+and for which $I$ is stable. Such an $x$ consists of a matching $x_I$ of the points in $I$ and a matching $x_\out$ of the points outside
+$I$.
+
+\medskip
+\emph{Claim 1. For $x,y\in\cS(M,I)$ we have $x\le y$ if and only if $x_I\le y_I$ and $x_\out\le y_\out$.}
+
+For given $p$ and $q$ let $p_I$ be the number of openers in $I$ among the first $p$ openers of $M$, and let $q_I$ be the number of
+closers in $I$ among the first $q$ closers of $M$. Every chord of $x$ lies either in $I$ or outside $I$. So
+\begin{equation}\label{eq:split}
+  N_x(p,q)=N_{x_I}(p_I,q_I)+N_{x_\out}(p-p_I,q-q_I),
+\end{equation}
+and the same holds for $y$, with the same numbers $p_I$ and $q_I$. This shows that $x_I\le y_I$ and $x_\out\le y_\out$ imply $x\le y$.
+
+Now let $x\le y$. First let $0\le p',q'\le n-m$. The openers in $I$ are the openers with the numbers $j+1,\dots,j+m$. We choose $p=p'$ if
+$p'\le j$, and $p=p'+m$ if $p'>j$. Then $p_I=0$ in the first case, $p_I=m$ in the second case, and $p-p_I=p'$ in both cases. In the same
+way we choose $q=q'$ if $q'\le h$, and $q=q'+m$ if $q'>h$. Then $q_I\in\{0,m\}$ and $q-q_I=q'$. The number $N_{x_I}(p_I,q_I)$ is $m$ if
+$p_I=q_I=m$, and otherwise it is $0$. So it is the same for $x$ and for $y$. Therefore $N_x(p,q)\le N_y(p,q)$ and \eqref{eq:split} give
+$N_{x_\out}(p',q')\le N_{y_\out}(p',q')$. This proves $x_\out\le y_\out$.
+
+Next let $0\le p',q'\le m$, and choose $p=j+p'$ and $q=h+q'$. Then $p_I=p'$ and $q_I=q'$, and the second term in \eqref{eq:split} is
+$N_{x_\out}(j,h)$. The first $h$ closers lie to the left of $I$, and the openers to which they are joined lie still further to the left.
+So these are among the first $j$ openers, and $N_{x_\out}(j,h)=h$. The same holds for $y$. Therefore $N_x(p,q)\le N_y(p,q)$ gives
+$N_{x_I}(p',q')\le N_{y_I}(p',q')$. This proves $x_I\le y_I$.
+
+\medskip
+\emph{Claim 2. If $x$ has the same shape as $M$ and $x\le M$, then $x\in\cS(M,I)$.}
+
+In $M$ the first $h$ closers are joined to openers to the left of $I$, and the $m$ closers in $I$ are joined to openers in $I$. So
+$N_x(j,h+m)\le N_M(j,h+m)=h$. In $x$, too, each of the first $h$ closers is joined to an opener to its left, and so to one of the first
+$j$ openers. These $h$ chords are already counted in $N_x(j,h+m)$. So none of the $m$ closers in $I$ is joined in $x$ to an opener to the
+left of $I$. Hence each of them is joined to an opener in $I$. Since $I$ contains only $m$ openers, $I$ is stable for $x$.
+
+\medskip
+\emph{The isomorphism.} Now let $M$, $M'$ and $o$ be as in the proposition. The segment $I$ is stable for $M'$ as well, and the points
+outside $I$ have the same order $P\,o\,Q$ in $M$ and in $M'$. So the matchings $M_\out$ and $M'_\out$ are equal, and in particular they have
+the same shape. For $x\in\cS(M,I)$ let $\varphi(x)$ be the matching with the shape of $M'$ that consists of the same matchings $x_I$ and
+$x_\out$. Then $\varphi$ is a bijection from $\cS(M,I)$ to $\cS(M',I)$. By Claim 1 for $M$ and for $M'$, we have $x\le y$ if and only if
+$\varphi(x)\le\varphi(y)$.
+
+Clearly $\varphi(M)=M'$. Let $M_0$ and $M_0'$ be the matchings without crossings that have the shapes of $M$ and of $M'$. Then
+$M_0\le M$ by Lemma~\ref{lem:matchings}, and so $M_0\in\cS(M,I)$ by Claim 2. The matching $\varphi(M_0)$ has the shape of $M'$. Its
+chords in $I$ do not cross each other, its chords outside $I$ do not cross each other, and a chord in the stable segment $I$ never crosses a
+chord outside $I$. So $\varphi(M_0)=M_0'$. By Claim 2 for $M$ and for $M'$, all matchings $x$ of the shape of $M$ with $M_0\le x\le M$ lie in
+$\cS(M,I)$, and all matchings $x'$ of the shape of $M'$ with $M'_0\le x'\le M'$ lie in $\cS(M',I)$. Therefore $\varphi$ restricts to an
+isomorphism of posets
+\begin{equation}\label{eq:iso}
+  \{x:M_0\le x\le M\}\longrightarrow\{x':M_0'\le x'\le M'\} .
+\end{equation}
+
+\medskip
+\emph{It is a left multiplication.} Let $M=M(v,w)$ and $M'=M(v',w')$. The move does not change the order of the closers. It changes only
+the numbers of the openers: there is a permutation $z\in S_n$, which depends only on the shape of $M$ and on $I$, such that the opener that
+belongs to row $r$ in $M$ belongs to row $z(r)$ in $M'$. If $x=M(v,u)$ is an element of $\cS(M,I)$, then $x$ joins the closer of column $c$ to
+the opener of row $u(c)$, and $\varphi(x)$ joins the same closer to the same opener, which is now the opener of row $z(u(c))$. So
+$\varphi(M(v,u))=M(v',zu)$. For $x=M_0$ this says $zv=v'$. Hence \eqref{eq:iso} is the map $u\mapsto zu$ from $[v,w]$ to $[v',w']$ with
+$z=v'v^{-1}$, and it is an isomorphism of posets.
+\end{proof}
+
+\subsection{Canonical matchings and full matchings}\label{sec:full}
+
+We call a matching \emph{canonical} if it has no stable segment that is directly followed by an opener. We number the points of a matching
+from left to right, and call it \emph{full} if it has no stable segment that begins at a point with an even number. Full matchings belong to
+electrical networks, see Section~\ref{sec:networks}. The empty matching is canonical and full.
+
+\begin{lemma}\label{lem:reduce}
+Every matching is equivalent to a canonical matching.
+\end{lemma}
+
+\begin{proof}
+As long as the matching is not canonical, we apply Proposition~\ref{prop:move}. If $I$ contains $m$ chords, the move shifts $o$ to the left by
+$2m$ places and each of the $m$ openers in $I$ to the right by one place. So the sum of the positions of all openers decreases by $m\ge1$. Hence
+after finitely many moves no further move is possible.
+\end{proof}
+
+Next we describe how a matching is composed of smaller ones. A matching with at least one chord is called \emph{connected} if its crossing
+graph is connected. Let $M$ be a matching with $n\ge1$ chords. Its last point is the closer of the chord $n$. Let $T$ be the set of the
+chords in the connected component of $X(M)$ that contains the vertex $n$, and let $k=|T|$. The $2k$ ends of the chords in $T$ divide the
+other points of $M$ into $2k$ sets of consecutive points, one directly in front of each of these ends. We call them the \emph{gaps} of $M$. A
+gap can be empty.
+
+\begin{lemma}\label{lem:gaps}
+Every nonempty gap is a stable segment.
+\end{lemma}
+
+\begin{proof}
+We first note the following. Let $e,f,g$ be chords such that $f$ and $g$ cross, but neither of them crosses $e$. If $f$ lies between the ends
+of $e$, then so does $g$. For $g$ has an end between the ends of $f$, and so between the ends of $e$. Since $g$ does not cross $e$, its other
+end lies there, too.
+
+Suppose that a gap is not stable. Then there is a chord $e\notin T$ whose ends lie in two different gaps. Between them there is an end of a
+chord $f\in T$. Since $f$ does not cross $e$, both ends of $f$ lie between the ends of $e$. Since $T$ is connected and no chord in $T$ crosses
+$e$, our remark shows that all chords in $T$ lie between the ends of $e$. But the last point of $M$ is an end of a chord in $T$. This is a
+contradiction.
+\end{proof}
+
+So we can regard $T$ as a connected matching of $2k$ points and every gap as a matching, which can be empty. Conversely, let a connected
+matching $T$ with $k$ chords and a sequence of $2k$ matchings with $n-k$ chords together be given. If we place these $2k$ matchings in front of
+the $2k$ points of $T$, we get a matching with $n$ chords. Chords in different gaps do not cross, and chords in the gaps do not cross the
+chords of $T$. So $T$ is the component that contains the last chord, and the given matchings are the gaps.
+
+\begin{lemma}\label{lem:structure}
+Let $M$ be a matching with at least one chord.
+\begin{enumerate}
+\item[(a)] $M$ is canonical if and only if the gaps in front of the openers of $T$ are empty and the gaps in front of the closers of $T$ are
+canonical matchings.
+\item[(b)] $M$ is full if and only if the gaps in front of the $2$nd, $4$th, \dots, $2k$th point of $T$ are empty and the gaps in front of the
+$1$st, $3$rd, \dots, $(2k-1)$st point of $T$ are full matchings.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $I$ be a stable segment of $M$. We show that $I$ contains the last point of $M$ or lies in a gap. Suppose that $I$ contains an end of a chord
+$f\in T$. Then it contains both ends of $f$ and all points between them. A chord that crosses $f$ has an end there. So $I$ contains all chords
+that cross $f$, and since $T$ is connected, it contains all chords in $T$ and the last point of $M$.
+
+(a) Let $M$ be canonical. By Lemma~\ref{lem:gaps} a nonempty gap is a stable segment, so the point after it is not an opener. A stable segment of a
+gap is also a stable segment of $M$, so the gaps are canonical. Conversely, let $M$ have the structure described in (a), and let $I$ be a stable
+segment of $M$. If $I$ contains the last point of $M$, then no point follows. Otherwise $I$ lies in a gap. If $I$ ends where the gap ends, then the
+next point is a closer of $T$. If not, the next point lies in the gap, and it is not an opener, because the gap is canonical.
+
+(b) Every stable segment has an even number of points, and so has every gap. Hence the number of the $i$th point of $T$ as a point of $M$ has the same
+parity as $i$, and a nonempty gap in front of it begins at a point of $M$ whose number has the parity of $i$, too. In particular, if $i$ is odd, then a
+point of the gap has the same parity in $M$ as in the gap, considered as a matching by itself. Let $M$ be full. By Lemma~\ref{lem:gaps} a nonempty gap
+is a stable segment, so it is in front of the $i$th point of $T$ for an odd $i$. Since its stable segments are stable segments of $M$, it is full.
+Conversely, let $M$ have the structure described in (b), and let $I$ be a stable segment of $M$. If $I$ contains the last point of $M$, which has the
+even number $2n$, then $I$ begins at an odd point. Otherwise $I$ lies in a gap in front of the $i$th point of $T$ for an odd $i$, and it begins at an odd
+point, because the gap is full.
+\end{proof}
+
+\section{The crossing graph determines the canonical matching}\label{sec:rebuild}
+
+\begin{lemma}\label{lem:connected}
+A connected matching is determined by its crossing graph.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be a connected matching and $X=X(T)$. The closers are ordered by their numbers. For two chords $c<d$ we have $c\prec o_d$ if and only if $c$ and $d$ are disjoint, and $o_d\prec o_c$ if and
+only if $c$ is nested in $d$. For $c\ge d$ we have $o_d\prec c$ in any case. So the order of all points is known if we know for every two chords $c<d$ that
+do not cross whether $c$ is nested in $d$ or $c$ and $d$ are disjoint. We show that $X$ determines this.
+
+Let $c<d$ be two chords that do not cross. A chord $g$ that does not cross $d$ has either both ends or no end between $o_d$ and $d$. We say that $g$
+is \emph{inside} $d$ in the first case and \emph{outside} $d$ in the second case. If $g<d$ and $g$ is outside $d$, then
+\begin{equation}\label{eq:left}
+  g\prec o_d ,
+\end{equation}
+because $g\prec d$. In particular, $c$ is nested in $d$ if it is inside $d$, and $c$ and $d$ are disjoint if $c$ is outside $d$.
+
+Let $E$ be the set of the chords that cross $d$, and let $K$ be the connected component that contains $c$ in the graph that is left when $d$ and the
+vertices in $E$ are removed from $X$. No chord in $K$ crosses $d$. By the remark at the beginning of the proof of Lemma~\ref{lem:gaps}, two crossing
+chords that do not cross $d$ are either both inside or both outside $d$. So all chords in $K$ are on the same side of $d$ as $c$.
+
+If $K$ contains a chord $g>d$, then $d\prec g$, so $g$ is outside $d$, and $c$ and $d$ are disjoint.
+
+Now let all chords in $K$ be smaller than $d$. Since $X$ is connected, some chord $g\in K$ crosses a chord $e\notin K$. We have $e\ne d$, since $g$
+does not cross $d$. By the definition of $K$ this means $e\in E$. Choose any such pair $g,e$.
+\begin{itemize}
+\item Let $e>d$. Since $e$ and $d$ cross, we have $o_d\prec o_e$. If $g$ were outside $d$, then $g\prec o_d\prec o_e$ by \eqref{eq:left}, and $g$ would
+not cross $e$. So $g$ is inside $d$, and $c$ is nested in $d$.
+\item Let $e<d$. Since $e$ and $d$ cross, we have $o_e\prec o_d\prec e$. If $g$ is outside $d$, then $g\prec o_d\prec e$ by \eqref{eq:left}, and so
+$g<e$. If $g$ is inside $d$, then $o_e\prec o_d\prec o_g$, and since $e$ and $g$ cross, we get $e\prec g$, and so $g>e$. Hence $c$ is nested in $d$ if
+$g>e$, and $c$ and $d$ are disjoint if $g<e$.
+\end{itemize}
+The set $K$ and the numbers $d$, $e$, $g$ can be read off from the labeled graph $X$. So $X$ decides in every case whether $c$ is nested in $d$.
+\end{proof}
+
+\begin{proposition}\label{prop:rebuild}
+A canonical matching is determined by its crossing graph.
+\end{proposition}
+
+\begin{proof}
+We use induction on the number $n$ of chords. For $n=0$ there is nothing to show. Let $M$ be a canonical matching with $n\ge1$ chords. The graph
+$X(M)$ determines the set $T$, because $T$ is the component of the vertex $n$. The crossing graph of the connected matching $T$ is the subgraph of $X(M)$
+on the vertices in $T$, with new labels in the same order. So the matching $T$ is determined by Lemma~\ref{lem:connected}. Let $t_1<\dots<t_k=n$ be the
+numbers of the chords in $T$, and let $t_0=0$. By Lemma~\ref{lem:structure}(a) all nonempty gaps are in front of closers of $T$. So the gap in front of the
+closer $t_i$ contains the closers with the numbers strictly between $t_{i-1}$ and $t_i$, and no others. By Lemma~\ref{lem:gaps} it consists of the chords
+with these numbers. It is a canonical matching, and its crossing graph is the subgraph of $X(M)$ on these vertices. By the induction hypothesis it is
+determined by this subgraph. So all gaps are determined, and with them $M$.
+\end{proof}
+
+\begin{corollary}\label{cor:complete}
+Two matchings of $2n$ points are equivalent if and only if their crossing graphs are equal. Every equivalence class contains exactly one canonical
+matching.
+\end{corollary}
+
+\begin{proof}
+Equivalent matchings have the same crossing graph by Proposition~\ref{prop:invariant}. Conversely, let $X(M)=X(M')$. By Lemma~\ref{lem:reduce} there are
+canonical matchings $M_1$ and $M_1'$ that are equivalent to $M$ and to $M'$. Then $X(M_1)=X(M)=X(M')=X(M_1')$, and $M_1=M_1'$ by
+Proposition~\ref{prop:rebuild}. So $M$ and $M'$ are equivalent. In the same way we see that two canonical matchings in one class are equal.
+\end{proof}
+
+The set $w^{-1}[v,w]$ determines the crossing graph by Lemma~\ref{lem:crossing}(a). So for dominant $v$ and $v'$ the intervals $[v,w]$ and $[v',w']$ are
+translation-equivalent as soon as $w^{-1}[v,w]=w'^{-1}[v',w']$ as sets.
+
+\begin{example}\label{ex:three}
+For $n=3$ there are $15$ matchings and $8$ classes. Figure~\ref{fig:classes} shows the canonical matchings. The first four classes contain $5$, $2$, $1$ and
+$3$ matchings, the others only one. The three matchings with exactly two crossings show the three cases at the end of the proof of
+Lemma~\ref{lem:connected}. We have $d=3$, $e=1$, $g=2$ in the first one, $d=3$, $e=2$, $g=1$ in the second one, and $d=2$, $e=3$, $g=1$ in the third one.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.42]
+  % eight panels: interval, points, edges of the crossing graph, disk with three boundary vertices
+  \foreach \sx/\sy/\iv/\gr in {0/0/{$[123,123]$}/{no edges}, 9/0/{$[123,213]$}/{$12$}, 18/0/{$[213,312]$}/{$13$},
+      27/0/{$[123,132]$}/{$23$}, 0/-7.8/{$[123,312]$}/{$12$, $13$}, 9/-7.8/{$[213,321]$}/{$12$, $23$},
+      18/-7.8/{$[123,231]$}/{$13$, $23$}, 27/-7.8/{$[123,321]$}/{$12$, $13$, $23$}} {
+    \begin{scope}[shift={(\sx,\sy)}]
+      \draw[black!45] (0.5,0)--(6.5,0);
+      \foreach \pt in {1,...,6} {\fill (\pt,0) circle (4pt);}
+      \node at (3.5,3.4) {\small \iv};
+      \node at (1.9,-2.6) {\small \gr};
+      \draw[black!45] (5.3,-2.6) circle (1);
+      \fill (5.3,-1.6) circle (4.5pt);
+      \fill (6.166,-3.1) circle (4.5pt);
+      \fill (4.434,-3.1) circle (4.5pt);
+    \end{scope}
+  }
+  % the chords, given by left end and radius, the numbers of the chords below their closers, and the edges of the network
+  \begin{scope}[shift={(0,0)}]
+    \foreach \lx/\rad in {1/2.5, 2/1.5, 3/0.5} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+  \end{scope}
+  \begin{scope}[shift={(9,0)}]
+    \foreach \lx/\rad in {1/2.5, 2/1, 3/1} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (5.3,-1.6)--(6.166,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(18,0)}]
+    \foreach \lx/\rad in {1/1, 2/2, 4/0.5} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {3/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (5.3,-1.6)--(4.434,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(27,0)}]
+    \foreach \lx/\rad in {1/2, 2/2, 3/0.5} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (6.166,-3.1)--(4.434,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(0,-7.8)}]
+    \foreach \lx/\rad in {1/1.5, 2/2, 3/1} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (5.3,-1.6)--(4.434,-3.1)--(6.166,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(9,-7.8)}]
+    \foreach \lx/\rad in {1/1, 2/1.5, 4/1} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {3/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (5.3,-1.6)--(6.166,-3.1)--(4.434,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(18,-7.8)}]
+    \foreach \lx/\rad in {1/2, 2/1, 3/1.5} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (6.166,-3.1)--(5.3,-1.6)--(4.434,-3.1);
+  \end{scope}
+  \begin{scope}[shift={(27,-7.8)}]
+    \foreach \lx/\rad in {1/1.5, 2/1.5, 3/1.5} {\draw (\lx,0) arc (180:0:\rad);}
+    \foreach \pt/\lab in {4/1, 5/2, 6/3} {\node[below] at (\pt,-0.1) {\scriptsize $\lab$};}
+    \draw[thick] (5.3,-1.6)--(6.166,-3.1)--(4.434,-3.1)--(5.3,-1.6);
+  \end{scope}
+\end{tikzpicture}
+\caption{The eight classes for $n=3$: the interval $[v,w]$ that belongs to the canonical matching, this matching with its chords numbered by their
+closers, the edges of its crossing graph, and the critical network that corresponds to the class by Theorem~\ref{thm:classes}, with $V_1$ at the top,
+$V_2$ on the right and $V_3$ on the left.}
+\label{fig:classes}
+\end{figure}
+
+\section{The number of classes}\label{sec:count}
+
+\subsection{Generating functions}
+
+Let $b_n$ be the number of classes of translation-equivalent intervals $[v,w]$ in $S_n$ with $v$ dominant and $v\le w$. By
+Lemma~\ref{lem:matchings} and Corollary~\ref{cor:complete}, $b_n$ is the number of canonical matchings with $n$ chords. Let $c_k$ be the number of
+connected matchings with $k$ chords, and let
+\[
+  D(x)=1+\sum_{n\ge1}(2n-1)!!\,x^n,\qquad C(x)=\sum_{k\ge1}c_k\,x^k,\qquad B(x)=1+\sum_{n\ge1}b_n\,x^n .
+\]
+The series $D(x)$ counts all matchings by their number of chords. By Section~\ref{sec:full}, a matching with at least one chord consists of a connected
+matching with $k\ge1$ chords and of $2k$ arbitrary matchings. By Lemma~\ref{lem:structure}(a), a canonical one consists of a connected matching with $k\ge1$
+chords and of $k$ canonical matchings, one for every closer. So
+\begin{equation}\label{eq:DB}
+  D(x)=1+C\bigl(x\,D(x)^2\bigr),\qquad B(x)=1+C\bigl(x\,B(x)\bigr) .
+\end{equation}
+The first equation is well known, see \cite{FN} and \cite[Section 7.1]{Borinsky}. The first numbers $c_k$ are $1,1,4,27,248$.
+
+\begin{proposition}\label{prop:count}
+We have $B\bigl(x\,D(x)\bigr)=D(x)$. The numbers $b_n$ satisfy $b_1=1$ and the recurrence \eqref{eq:rec}. So $b_n=a_n$ for all $n\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $y=x\,D(x)$. Since this series begins with $x$, there is a power series $\widetilde B$ with $\widetilde B(y)=D(x)$. The first equation in
+\eqref{eq:DB} says that $\widetilde B(y)=1+C(y\,\widetilde B(y))$. The second equation in \eqref{eq:DB} determines the coefficients of $B$ one after
+the other, so $B$ is the only power series with this property. Hence $\widetilde B=B$.
+
+We have $(2n-1)!!=(2n-1)\,(2n-3)!!$ for $n\ge1$, where $(-1)!!=1$. This says that
+\begin{equation}\label{eq:Dode}
+  D=1+x\,D+2x^2D' .
+\end{equation}
+Now we differentiate $B(y)=D(x)$ with respect to $x$. In the following we write $B$ and $B'$ for $B(y)$ and $B'(y)$. We get
+$B'\cdot(D+x\,D')=D'$. With $D=B$ and $x=y/B$ this gives $D'=B^2B'/(B-y\,B')$. We insert this in \eqref{eq:Dode} and obtain
+\[
+  B=1+y+\frac{2y^2B'}{B-y\,B'},\qquad\text{that is,}\qquad(B-1-y)\,(B-y\,B')=2y^2B' .
+\]
+Since $b_1=c_1=1$, we have $B-1-y=\sum_{i\ge2}b_iy^i$ and $B-y\,B'=1-\sum_{j\ge2}(j-1)b_jy^j$. For $n\ge2$ the coefficients of $y^n$ on both sides
+are
+\[
+  b_n-\sum_{j=2}^{n-2}(j-1)\,b_j\,b_{n-j}=2(n-1)\,b_{n-1} .
+\]
+This is the recurrence \eqref{eq:rec}.
+\end{proof}
+
+This proves the first statement of Theorem~\ref{thm:classes}.
+
+\begin{remark}\label{rem:formulas}
+P. D. Hanna recorded the equation $B(x\,D(x))=D(x)$ for the sequence A111088 in \cite{OEIS} in 2006, without a proof. Alman, Lian and Tran proved the
+recurrence \eqref{eq:rec} for the numbers of networks, quoted Hanna's equation, and sketched a proof of an equivalent statement
+\cite[Theorem 4.1.8]{ALT}: the coefficient of $y^{n-1}$ in $B(y)^n$ is $n\,(2n-3)!!$. (There the constant term of the series has to be $1$.) They also proved
+that $a_n/(2n-1)!!$ tends to $e^{-1/2}$ \cite[Theorem 4.2.6]{ALT}. So for large $n$ there are about $0.61$ times as many classes as intervals.
+\end{remark}
+
+\subsection{Electrical networks}\label{sec:networks}
+
+We recall what we need from \cite{ALT}, which is based on \cite{CGV} and \cite{CIM}. A \emph{circular planar graph} is a graph that is embedded in a disk
+and has $n\ge1$ vertices $V_1,\dots,V_n$, in clockwise order, on the boundary of the disk, the boundary vertices. With a positive conductance on every
+edge it is a \emph{circular planar electrical network}, and its response matrix describes the currents at the boundary vertices as functions of the
+voltages there. Two circular planar graphs with $n$ boundary vertices are \emph{equivalent} if there are conductances for which they have the same response
+matrix. These are the equivalence classes in Theorem~\ref{thm:classes}, because the networks are counted without their conductances. A graph is
+\emph{critical} if it has the smallest number of edges in its class, see \cite[Theorem 2.3.8]{ALT}.
+
+We choose $2n$ points on the boundary of the disk and number them from $1$ to $2n$ in clockwise order, such that $V_i$ lies between the points $2i-1$ and
+$2i$ for all $i$. The medial graph of a critical graph consists of $n$ curves that join these points in pairs. Two curves cross at most once, and the
+crossings correspond to the edges of the critical graph \cite[Section 2.4]{ALT}. If we cut the boundary between the points $2n$ and $1$ and draw it as a
+line, we get a matching of $2n$ points, and two of its chords cross if and only if the two curves do. Alman, Lian and Tran call a line
+$V_iV_j$ with $i<j$ a \emph{dividing line} if no curve joins two points on different sides of it. The points on one side of $V_iV_j$ are
+$2i,2i+1,\dots,2j-1$. So $V_iV_j$ is a dividing line if and only if these points form a stable segment of the matching. Since stable segments have an even
+number of points, there is no dividing line if and only if the matching is full in the sense of Section~\ref{sec:full}.
+
+\begin{theorem}[Alman, Lian and Tran {\cite[Theorem 2.4.6]{ALT}}]\label{thm:ALT}
+This gives a bijection from the set of equivalence classes of circular planar graphs with $n$ boundary vertices to the set of full matchings of $2n$
+points. The number of edges of a critical graph is the number of crossings of its matching.
+\end{theorem}
+
+By Lemma~\ref{lem:structure} the full matchings are built in the same way as the canonical ones. Only the places of the gaps are different. We define a map
+$\Phi$ from the canonical matchings to the full matchings by recursion. The empty matching is mapped to itself. Let $M$ be a canonical matching with at least
+one chord, and let $J_1,\dots,J_k$ be the gaps of $M$ in front of the closers of $T$, from left to right. Then $\Phi(M)$ consists of the same connected
+matching $T$ and of the matchings $\Phi(J_1),\dots,\Phi(J_k)$, where $\Phi(J_i)$ is placed directly in front of the $(2i-1)$st point of $T$.
+
+\begin{proposition}\label{prop:bijection}
+For every $n$ the map $\Phi$ is a bijection from the set of canonical matchings with $n$ chords to the set of full matchings with $n$ chords. The matchings
+$M$ and $\Phi(M)$ have the same number of crossings.
+\end{proposition}
+
+\begin{proof}
+We use induction on $n$. By Lemma~\ref{lem:structure}, a canonical matching with $n\ge1$ chords is the same as a connected matching $T$ with $k$ chords and
+a sequence of $k$ canonical matchings that have $n-k$ chords together, and a full matching with $n$ chords is the same as a connected matching $T$ with $k$
+chords and a sequence of $k$ full matchings that have $n-k$ chords together. By the induction hypothesis $\Phi$ is a bijection from the canonical to the full
+matchings with a given number of chords less than $n$. So it is one for $n$. All crossings of $M$ are crossings in $T$ or in one of the gaps, and the same is
+true for $\Phi(M)$. So the second statement follows by induction, too.
+\end{proof}
+
+For $n=3$ the four connected matchings, which are the last four in Figure~\ref{fig:classes}, are mapped to themselves. The images of the first four matchings
+have the chords $12,34,56$, the chords $13,24,56$, the chords $15,26,34$ and the chords $12,35,46$. The networks in the figure belong to the images.
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}]
+The first statement was proved in Proposition~\ref{prop:count}. By Lemma~\ref{lem:matchings} and Corollary~\ref{cor:complete} every class of
+translation-equivalent intervals contains exactly one interval $[v_1,w_1]$ with a canonical matching $M_1=M(v_1,w_1)$. We assign to the class the equivalence
+class of circular planar graphs that belongs to the full matching $\Phi(M_1)$ by Theorem~\ref{thm:ALT}. By Proposition~\ref{prop:bijection} this is a
+bijection, and a critical graph in the class has as many edges as $M_1$ has crossings. This is the number of edges of $X(M_1)$. For every interval $[v,w]$ in
+the class, $X(M(v,w))=X(M_1)$ has $\ell(w)-\ell(v)$ edges by Lemma~\ref{lem:crossing}(b).
+\end{proof}
+
+Together with \cite[Theorem 4.1.6]{ALT} the bijection gives a second proof of the first statement. If every matching is counted with the weight
+$q^{\text{number of crossings}}$, the equations \eqref{eq:DB} and $B(x\,D(x))=D(x)$ remain true. For electrical networks the last one is stated at the end of
+\cite[Section 4.3]{ALT}.
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs without further packages accompany this paper as ancillary files. The proofs do not use them. The program \file{verify.py} starts from the
+definitions. It counts the well-aligned pairs for $n\le7$ and the translation classes for $n\le6$, and it finds as many classes with $\ell(w)-\ell(v)=r$ as there
+are networks with $r$ edges in the table in \cite[Section 4.3]{ALT}. It also checks Corollary~\ref{cor:complete} and the bijection $\Phi$ for $n\le6$. The program
+\file{second\_check.py} shares no code with the first one and follows the proofs. It checks the runs for $n\le14$, the moves for $n\le5$ and the formulas of
+Section~\ref{sec:count} for $n\le40$. By the rule in the proof of Lemma~\ref{lem:connected} it reconstructs all canonical matchings with $6$ chords and $3000$ larger
+ones from their crossing graphs.
+
+\section{Questions}\label{sec:questions}
+
+1. Spink and Tewari \cite[Section 6]{ST} remark that both sides of the equation $W'=W^2/(2-W)$ have a combinatorial meaning, which suggests a recursive
+decomposition of well-aligned pairs. In the form $W'=\sum_{k\ge0}W^2\,(W-1)^k$ the equation says that $|\WA_{n+1}|$ is the number of ways to divide the set
+$\{1,\dots,n\}$ into a sequence of $k+2$ sets, $k\ge0$, of which only the first two can be empty, and to choose an element of $\WA_m$ for every set with $m$
+elements. Is there a direct bijection?
+
+2. Is there a geometric reason for Theorem~\ref{thm:classes}? Lam \cite{Lam} constructed a compactification of the space of electrical networks with $n$ boundary
+vertices. It is a disjoint union of cells $E_\tau\cong\RR_{>0}^{c(\tau)}$, one for each of the $(2n-1)!!$ matchings $\tau$ of $2n$ points, where $c(\tau)$ is the
+number of crossings \cite[Proposition 4.10]{Lam}. So the intervals $[v,w]$ with $v$ dominant correspond to the cells, with
+$\dim X_v^w=\ell(w)-\ell(v)=\dim E_\tau$ for $\tau=M(v,w)$, and by a theorem of Hersh and Kenyon \cite[Theorem 3.8]{HK} $[v,w]$ is isomorphic to an interval in the
+closure order of the cells. The space of networks itself consists only of the cells of the full matchings. Can one see directly that these cells correspond to the
+translation classes, with a partial order on the classes that corresponds to the closure order?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ALT}
+J. Alman, C. Lian, and B. Tran, Circular planar electrical networks: posets and positivity, \emph{J. Combin. Theory Ser. A} \textbf{132} (2015), 58-101. The
+numbers of statements in this paper refer to the preprint of the first part, Circular planar electrical networks I: the electrical poset $EP_n$,
+\href{https://arxiv.org/abs/1309.2697v1}{arXiv:1309.2697v1}.
+
+\bibitem{BB}
+A. Bj\"orner and F. Brenti, \emph{Combinatorics of Coxeter Groups}, Graduate Texts in Mathematics \textbf{231}, Springer, New York, 2005.
+
+\bibitem{Borinsky}
+M. Borinsky, Generating asymptotics for factorially divergent sequences, \emph{Electron. J. Combin.} \textbf{25} (2018), no. 4, P4.1.
+\href{https://arxiv.org/abs/1603.01236}{arXiv:1603.01236}.
+
+\bibitem{CGV}
+Y. Colin de Verdi\`ere, I. Gitler, and D. Vertigan, R\'eseaux \'electriques planaires II, \emph{Comment. Math. Helv.} \textbf{71} (1996), 144-167.
+
+\bibitem{CIM}
+E. B. Curtis, D. Ingerman, and J. A. Morrow, Circular planar graphs and resistor networks, \emph{Linear Algebra Appl.} \textbf{283} (1998), 115-150.
+
+\bibitem{FN}
+P. Flajolet and M. Noy, Analytic combinatorics of chord diagrams, in: \emph{Formal Power Series and Algebraic Combinatorics (Moscow, 2000)}, Springer, Berlin,
+2000, 191-201.
+
+\bibitem{HK}
+P. Hersh and R. Kenyon, Shellability of face posets of electrical networks and the CW poset property, \emph{Adv. in Appl. Math.} \textbf{127} (2021), 102178.
+\href{https://arxiv.org/abs/1803.06217}{arXiv:1803.06217}.
+
+\bibitem{JVK}
+M. Josuat-Verg\`es and J. S. Kim, Generalized Dyck tilings, \emph{European J. Combin.} \textbf{51} (2016), 458-474.
+\href{https://arxiv.org/abs/1410.1270}{arXiv:1410.1270}.
+
+\bibitem{KP}
+S. N. Karp and M. E. Precup, Richardson tableaux and components of Springer fibers equal to Richardson varieties, preprint, 2025.
+\href{https://arxiv.org/abs/2506.20792}{arXiv:2506.20792}.
+
+\bibitem{Lam}
+T. Lam, Electroid varieties and a compactification of the space of electrical networks, \emph{Adv. Math.} \textbf{338} (2018), 549-600.
+\href{https://arxiv.org/abs/1402.6261}{arXiv:1402.6261}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entries \href{https://oeis.org/A111088}{A111088} and
+\href{https://oeis.org/A234289}{A234289}, read on 24 December 2026.
+
+\bibitem{ST}
+H. Spink and V. Tewari, Richardson tableaux and Schubert positivity, preprint, version 2, 29 July 2026.
+\href{https://arxiv.org/abs/2510.12391v2}{arXiv:2510.12391v2}.
+
+\end{thebibliography}
+
+\end{document}

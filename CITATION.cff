@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Counting well-aligned pairs of permutations and translation classes of Bruhat intervals"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Spink and Tewari stated two conjectures on well-aligned pairs of permutations: the exponential generating function W of
+  their numbers satisfies W' = W^2/(2-W), and the intervals [v,w] in the Bruhat order of S_n with a 132-avoiding lower end
+  fall into as many classes under translation as there are circular planar electrical networks with n boundary vertices. This
+  repository has a paper that proves both, the second one with an explicit bijection, and two programs that check small
+  cases. Not peer reviewed. The programs are under the MIT License. The paper and the text are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - well-aligned pair
+  - Bruhat order
+  - Bruhat interval
+  - perfect matching
+  - crossing graph
+  - circular planar electrical network
