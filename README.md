@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10456](https://hexagonmath.org/2612.10456).
 
 H. Spink and V. Tewari studied certain pairs of permutations that come up in geometry [1]. They counted them in
 two ways for small sizes, and both times the numbers seemed to follow a known pattern. The paper in this
