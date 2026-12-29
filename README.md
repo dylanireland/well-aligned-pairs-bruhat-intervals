@@ -66,8 +66,7 @@ intervals up to n = 6. It compares the numbers of classes with a given length wi
 
 This takes about ten seconds. It shares no code with the first program and tests the steps of the proofs. For
 example, it brings 3000 random pictures with 7 to 24 arcs into the special form and finds them again from their lists of
-crossings. Both programs run on GitHub
-after every change.
+crossings.
 
 The programs only cover small cases. That the statements hold for every n rests on the proofs, which do not use them.
 
